@@ -1,127 +1,95 @@
-# Laboratórios Portáteis Universais (Kits Híbridos Dual-OS)
+# Laboratórios Portáteis Universais (Edição IntelliJ IDEA no Windows para Java + SQLite 3)
 
-Kits modulares e universais para aulas práticas de **Desenvolvimento Web** (PHP 8.5) e **Programação Orientada a Objetos** (Python 3.13 ou Java 25), integrados com **SQLite 3**, Git e VS Code (com extensão **SQLite Viewer** offline).
+Kits modulares e universais para aulas práticas de **Desenvolvimento Web** (PHP 8.5) e **Programação Orientada a Objetos** (Java 25 Adoptium e Python 3.13), integrados com **SQLite 3** e configurados para utilizar o **IntelliJ IDEA Community** portátil no Windows para o Kit Java, e o **Visual Studio Code** no Linux e nas demais disciplinas.
 
 Projetados para rodar a partir do **mesmo pendrive** tanto em computadores com **Windows 11 x64** quanto com **Linux Mint 21/22 x64**, sem necessidade de reiniciar a máquina e sem transferências manuais de arquivos:
 * 🟢 **Zero Configuração & Zero Admin:** Funciona sem privilégios de administrador.
-* 🟢 **Zero Conflito de Portas:** O SQLite elimina 100% dos erros de serviços e portas de rede (`3307`).
-* 🟢 **Interoperabilidade Total:** Modificações no banco de dados (`banco.db`) e preferências do VS Code feitas no Windows são lidas instantaneamente no Linux e vice-versa.
+* 🟢 **IntelliJ IDEA Community Embutido:** No Windows, o kit Java abre diretamente o ambiente profissional IntelliJ IDEA Community portátil, com JDK 25 e projeto já indexados.
+* 🟢 **VS Code da Máquina:** Para Desenvolvimento Web, Python e no Linux Mint, utiliza o VS Code com extensões pedagógicas portáteis.
+* 🟢 **Zero Conflito de Portas:** O SQLite 3 elimina 100% dos erros de portas de rede ocupadas (`3306`/`3307`).
+* 🟢 **Pendrive Limpo e Organizado:** Gravação automática em subpastas dedicadas (`kit-web`, `kit-poo-java`, `kit-poo-python`).
 * 🟢 **100% Offline:** Sem dependência de internet, Docker ou WSL.
 
 ---
 
-## 1. Kits Universais Disponíveis
+## 🧭 Mapa de Branches do Repositório
+
+Este repositório está organizado em branches modulares para atender a diferentes necessidades pedagógicas:
+
+| Branch | Editor / IDE | Banco de Dados | Linguagens | Perfil de Uso |
+| :--- | :--- | :---: | :--- | :--- |
+| **`main`** | VS Code da Máquina | *Nenhum* | PHP 8.5, Java 25 | **Edição Leve Oficial:** Sem banco de dados, ultra leve, foco em lógica e POO pura |
+| **`feature/vscode-sem-banco`** | VS Code da Máquina | *Nenhum* | PHP 8.5, Java 25 | Espelho da `main` para referência |
+| **`feature/vscode-da-maquina`** | VS Code da Máquina | SQLite 3 | PHP 8.5, Python 3.13, Java 25 | VS Code do sistema com SQLite 3 integrado |
+| **`feature/intellij-java-windows`** *(atual)* | IntelliJ (Win) / VS Code (Lin) | SQLite 3 | PHP 8.5, Python 3.13, Java 25 | Para turmas de POO Java que exigem a IDE IntelliJ IDEA Community no Windows |
+| **`feature/vscode-portatil`** | VS Code Embutido no Pendrive | SQLite 3 | PHP 8.5, Python 3.13, Java 25 | Ambiente 100% independente (não exige VS Code instalado na máquina) |
+
+---
+
+## 1. Kits Universais Disponíveis nesta Branch
 
 Cada kit é especializado por disciplina e contém os binários de **ambos os sistemas operacionais** compartilhando uma única pasta `projetos/` e o mesmo `banco.db`:
 
 | Kit Universal | Ferramentas Integradas (Win + Linux) | Foco Pedagógico | Tamanho Extraído | Tamanho do Pacote (.zip) |
 | :--- | :--- | :--- | :---: | :---: |
-| **`kit-web`** | PHP 8.5 (Win) / FrankenPHP (Lin), Composer, SQLite, Git, VS Code + Intelephense + SQLite Viewer + Extensões Pedagógicas | Aulas de Web, páginas dinâmicas e persistência com PDO SQLite | ~3,4 GB | ~1,2 GB |
-| **`kit-poo-python`** | CPython 3.13, pip, SQLite nativo, Git, VS Code + Pylance + Debugpy + SQLite Viewer + Extensões Pedagógicas | Aulas de POO em Python e persistência com `sqlite3` | ~3,4 GB | ~1,2 GB |
-| **`kit-poo-java`** | Adoptium JDK 25 Hotspot, driver SQLite JDBC, Git, VS Code + Red Hat Java + Debugger + SQLite Viewer + Extensões Pedagógicas | Aulas de POO em Java e conexão JDBC | ~3,8 GB | ~1,5 GB |
+| **`kit-web`** | PHP 8.5 (Win) / FrankenPHP (Lin), Composer, SQLite 3, Git, VS Code + SQLite Viewer | Aulas de Web, páginas dinâmicas e persistência com PDO SQLite | ~2,1 GB | ~850 MB |
+| **`kit-poo-java`** | **IntelliJ IDEA Community** (Win) + Adoptium JDK 25 + JDBC SQLite + VS Code (Lin) | Aulas de POO em Java em IDE profissional IntelliJ | ~4,2 GB | ~1,7 GB |
+| **`kit-poo-python`** | CPython 3.13, pip, SQLite nativo, Git, VS Code + Pylance + SQLite Viewer | Aulas de POO em Python e persistência com `sqlite3` | ~2,2 GB | ~890 MB |
 
 > [!NOTE]
-> * **Extensões Pedagógicas Incluídas em Todos os Kits:** *Error Lens* (diagnóstico inline imediato), *Indent Rainbow* (identação visual colorida), *Better Comments* (categorização visual de anotações), *Path Intellisense* (autocompletar caminhos de arquivos), *Auto Rename Tag* (fechamento automático de tags HTML/XML) e *Language Pack em Português (Brasil)*.
-> * **Ambiente Focado e Sem Distrações:** Todos os assistentes de IA (Copilot, Chat IA e sugestões inline automáticas) vêm **desabilitados por padrão** (`chat.disableAIFeatures: true`), garantindo a integridade pedagógica e a autonomia no aprendizado do código.
-> * Cada kit universal extraído deixa mais de **4 GB livres** em qualquer pendrive padrão de 8 GB (formatado em exFAT ou FAT32).
+> * **IntelliJ IDEA Portátil (Windows):** Localizado em `tools/windows-x64/intellij-idea/`, o executável é iniciado automaticamente ao executar `iniciar-windows.cmd` na pasta `kit-poo-java\`.
+> * **Ambiente Focado e Sem Distrações:** Assistentes de IA vêm **desabilitados por padrão**, preservando a autonomia no aprendizado do código.
 
 ---
 
 ## 2. Como Usar o Kit (Aluno)
 
-Consulte o [Guia Completo do Aluno](GUIA-DO-ALUNO.md) para imprimir ou compartilhar no portal de aulas.
+Consulte o [Guia Completo do Aluno](GUIA-DO-ALUNO.md) para orientações detalhadas.
 
-1. Extraia o arquivo `.zip` da sua disciplina diretamente no pendrive ou em uma pasta local do computador.
-2. Dê duplo clique no lançador correspondente ao sistema da máquina:
-   * **No Windows:** Abra `Iniciar <Disciplina>.cmd` (ex: `Iniciar Web.cmd`).
-   * **No Linux Mint:** Abra `Iniciar <Disciplina>.desktop` (ou execute `./iniciar-linux.sh`).
-3. O VS Code abrirá com seu projeto carregado, o banco de dados conectado e extensões prontas.
+1. Conecte o pendrive no computador e abra a pasta do kit da sua disciplina:
+   * **Java:** Abra a pasta `kit-poo-java\`
+   * **Web:** Abra a pasta `kit-web\`
+   * **Python:** Abra a pasta `kit-poo-python\`
+2. Dê duplo clique no inicializador correspondente ao sistema:
+   * **No Windows:** Abra `iniciar-windows.cmd`
+     *(No kit Java, isso iniciará diretamente o **IntelliJ IDEA Community**)*
+   * **No Linux Mint:** Abra `laboratorio.desktop` *(ou abra o terminal na pasta e execute `./iniciar-linux.sh`)*
 
-### Banco de Dados (SQLite)
-* O banco de dados é um arquivo único chamado `banco.db` dentro da pasta do seu projeto.
-* Já vem com a tabela `alunos` criada e registros de exemplo.
-* No VS Code, basta clicar diretamente no arquivo **`banco.db`** para abrir o **SQLite Viewer** integrado, visualizando tabelas e executando consultas SQL.
-
-### Testando Códigos de Exemplo
-* **Web (PHP):** Pressione `Ctrl+Shift+B` (ou `Terminal -> Run Task`) e escolha **"🌐 Iniciar Servidor Web PHP"**. Acesse `http://127.0.0.1:8080/ola-mundo.php`.
-* **Python:** Abra `ola-mundo.py` e pressione `F5`.
-* **Java:** Abra `src/OlaMundo.java` e clique no botão `Run` acima de `main` (ou ▶ no IntelliJ).
+### Banco de Dados (SQLite Integrado)
+* O banco de dados é um arquivo único chamado **`banco.db`** dentro da pasta do projeto.
+* Já vem com tabela `alunos` e registros de teste para consultas imediatas.
 
 ---
 
 ## 3. Gerar os Pacotes Universais (Professor)
 
-O script [`preparar.py`](file:///Users/adalberto/ambiente_de_desenvolvimento_portatil/preparar.py) automatiza a montagem dos kits universais:
+O script [`preparar.py`](file:///Users/adalberto/ambiente_de_desenvolvimento_portatil/preparar.py) automatiza a montagem dos kits:
 
 ```sh
-# Montar os 3 kits universais em dist/
-python3 preparar.py montar
-
-# Compactar os 3 kits em arquivos .zip universais
-python3 preparar.py zip
-
-# Ou fazer tudo em um comando só
+# Montar e compactar os kits em dist/
 python3 preparar.py tudo
 ```
-
-Os pacotes gerados ficam na pasta `dist/`:
-* `dist/kit-web.zip`
-* `dist/kit-poo-python.zip`
-* `dist/kit-poo-java.zip`
 
 ---
 
 ## 4. Gravar o Kit Diretamente no Pendrive
 
-O utilitário [`gravar_pendrive.py`](file:///Users/adalberto/ambiente_de_desenvolvimento_portatil/gravar_pendrive.py) detecta automaticamente pendrives/mídias removíveis conectadas no macOS, Linux ou Windows, confere o hash SHA-256 de integridade e extrai o kit pronto para a aula:
+O utilitário [`gravar_pendrive.py`](file:///Users/adalberto/ambiente_de_desenvolvimento_portatil/gravar_pendrive.py) grava os pacotes em alta velocidade:
 
 ```sh
-# Modo interativo (detecta pendrives e exibe opções na tela)
+# Modo interativo com barra de progresso
 python3 gravar_pendrive.py
-
-# Ou via preparador
-python3 preparar.py gravar
-
-# Modo direto por argumentos
-python3 gravar_pendrive.py --kit web --destino /Volumes/MEUPENDRIVE
-# No Windows: python gravar_pendrive.py --kit web --destino E:\
 ```
+
+* **Barra de Progresso Visual:** Em tempo real com blocos Unicode `█░`.
+* **Gravação em Subpasta:** Grava em pasta dedicada (`E:\kit-poo-java\`, etc.) e gera `LEIA-ME.txt` na raiz.
+* **Formatação exFAT 128 KB:** Diagnóstico e formatação rápida de alta velocidade com confirmação segura (`FORMATAR`).
 
 ---
 
-## 5. Ambiente do Professor no macOS (`kit-mac`)
-
-Para professores que utilizam macOS (Apple Silicon):
-1. Acesse a pasta `kit-mac/` e execute:
-   ```sh
-   sh configurar.sh
-   ```
-2. Abra os workspaces dedicados no VS Code:
-   * `code web.code-workspace`
-   * `code poo-python.code-workspace`
-   * `code poo-java.code-workspace`
-3. Ou utilize o painel: `python3 lab.py`.
-
----
-
-## 6. Validação e Testes Automatizados
-
-Para executar todas as validações de uma só vez (testes unitários e inspeção de pacotes):
+## 5. Validação e Testes Automatizados
 
 ```sh
-# No Linux ou macOS:
-./testar.sh
-
-# No Windows:
-testar.cmd
-```
-
-Ou execute os passos individualmente:
-
-```sh
-# Testes unitários (26 testes)
-python3 -m unittest discover -s tests -v
-
-# Auditoria estática de binários (PE/ELF) e folga de espaço no pendrive
-python3 verificar_pacote.py
+./testar.sh   # No Linux ou macOS
+testar.cmd    # No Windows
 ```
