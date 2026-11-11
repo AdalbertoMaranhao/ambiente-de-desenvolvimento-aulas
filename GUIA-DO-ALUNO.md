@@ -11,30 +11,30 @@ Este guia contém tudo o que você precisa saber para utilizar seu ambiente de d
 * **Rótulo do pendrive (opcional):** `AULAS`.
 
 > [!TIP]
-> Deixe os arquivos do kit descompactados diretamente na **raiz** do seu pendrive.
+> Os kits ficam organizados em pastas dedicadas no pendrive (ex: `kit-web`, `kit-poo-python`, `kit-poo-java`). Você pode ter múltiplos kits no mesmo pendrive sem conflitos!
 
 ---
 
 ## 2. Como Abrir o Ambiente no Laboratório
 
-Conecte o pendrive no computador e abra a pasta da unidade:
+Conecte o pendrive no computador, abra a pasta do kit da sua disciplina e dê duplo clique no inicializador:
 
 | Sistema Operacional | O que fazer |
 | :--- | :--- |
-| **Windows 11** | Dê duplo clique no atalho: <br> `Iniciar <Sua-Disciplina>.cmd` (ex: `Iniciar Web.cmd`) |
-| **Linux Mint** | Dê duplo clique no atalho: <br> `Iniciar <Sua-Disciplina>.desktop` *(ou abra o terminal na pasta e execute `./iniciar-linux.sh`)* |
+| **Windows 11** | Dê duplo clique no atalho: <br> `iniciar-windows.cmd` |
+| **Linux Mint** | Dê duplo clique no atalho: <br> `laboratorio.desktop` *(ou abra o terminal na pasta e execute `./iniciar-linux.sh`)* |
 
-O **Visual Studio Code** abrirá automaticamente já em **Português (Brasil)**, com o seu projeto carregado, compilador/interpretador configurado e o banco de dados conectado.
+O **Visual Studio Code** da máquina abrirá automaticamente já em **Português (Brasil)**, com o seu projeto carregado, compilador/interpretador configurado e o banco de dados pronto para uso a partir do pendrive.
 
 ---
 
 ## 3. Onde Ficam seus Códigos?
 
-Seus trabalhos ficam sempre dentro da pasta `projetos/`:
+Seus trabalhos ficam sempre dentro da pasta `projetos/` dentro da pasta do kit:
 
-* **Desenvolvimento Web:** `projetos/web/` (`.php`, `.html`, `.css`, `.js`)
-* **POO com Python:** `projetos/python/` (`.py`)
-* **POO com Java:** `projetos/java/` (`.java`)
+* **Desenvolvimento Web:** `kit-web/projetos/` (`.php`, `.html`, `.css`, `.js`)
+* **POO com Python:** `kit-poo-python/projetos/` (`.py`)
+* **POO com Java:** `kit-poo-java/projetos/` (`.java`)
 
 ---
 
@@ -42,8 +42,8 @@ Seus trabalhos ficam sempre dentro da pasta `projetos/`:
 
 Seu laboratório utiliza **SQLite**, o que significa que o banco de dados é um arquivo único chamado **`banco.db`** dentro da pasta do seu projeto.
 
-### Vantagens para você:
-* **Sem servidores para ligar:** Não precisa iniciar serviços nem se preocupar com portas ocupadas.
+### Vantagens:
+* **Sem servidores para ligar:** Não precisa iniciar serviços nem se preocupar com portas ocupadas (`3306`/`3307`).
 * **100% Portátil:** Modificações feitas no Windows aparecem de imediato no Linux e vice-versa.
 * **Painel Visual:** No VS Code, basta clicar diretamente no arquivo **`banco.db`** na barra lateral de arquivos para abrir o **SQLite Viewer** integrado. Ele permite navegar pelas tabelas, visualizar dados e rodar consultas SQL facilmente.
 
@@ -53,17 +53,17 @@ Seu laboratório utiliza **SQLite**, o que significa que o banco de dados é um 
 
 Cada kit vem com um arquivo de teste pronto:
 
-### 🌐 Web (PHP & SQLite)
+### 🌐 Web (PHP)
 1. Pressione `Ctrl + Shift + B` (ou menu `Terminal -> Run Task`).
 2. Selecione **"🌐 Iniciar Servidor Web PHP"**.
 3. Abra seu navegador em: `http://127.0.0.1:8080/ola-mundo.php`.
 
-### 🐍 Python (POO & SQLite)
-1. Abra o arquivo `ola-mundo.py`.
-2. Pressione a tecla `F5` ou clique no botão de Play no canto superior direito.
+### 🐍 Python (POO)
+1. Abra o arquivo `projetos/ola-mundo.py`.
+2. Pressione `F5` ou clique no botão Play no canto superior direito.
 
-### ☕ Java (POO & SQLite)
-1. Abra o arquivo `src/OlaMundo.java` (ou clique no botão ▶ no canto superior direito do IntelliJ).
+### ☕ Java (POO)
+1. Abra o arquivo `projetos/OlaMundo.java`.
 2. Clique no botão **`Run`** que aparece logo acima do método `public static void main`.
 
 ---
